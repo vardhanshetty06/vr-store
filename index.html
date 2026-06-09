@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VR Store - Shop Everything</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;color:#222;background:#fff;}
+
+nav{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:999;padding:0 6%;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:60px;}
+.logo{font-size:20px;font-weight:700;color:#1a6cf6;text-decoration:none;}
+.logo span{color:#222;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{text-decoration:none;font-size:14px;color:#555;font-weight:500;}
+.nav-links a:hover{color:#1a6cf6;}
+.nav-right{display:flex;align-items:center;gap:14px;}
+.search-input{border:1px solid #d1d5db;border-radius:8px;padding:7px 14px;font-family:'Poppins',sans-serif;font-size:13px;width:190px;outline:none;}
+.search-input:focus{border-color:#1a6cf6;}
+.cart-icon-btn{background:#1a6cf6;color:#fff;border:none;border-radius:8px;padding:8px 16px;font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;}
+.cart-icon-btn:hover{background:#1450c4;}
+.cart-badge{background:#f5a623;color:#fff;border-radius:50%;width:18px;height:18px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+
+.hero{background:linear-gradient(135deg,#f0f6ff,#e8f0ff);padding:70px 6%;}
+.hero-inner{display:flex;align-items:center;justify-content:space-between;gap:40px;max-width:1100px;margin:0 auto;}
+.hero-text{flex:1;}
+.hero-text h1{font-size:40px;font-weight:700;line-height:1.2;margin-bottom:16px;color:#0f1221;}
+.hero-text h1 span{color:#1a6cf6;}
+.hero-text p{font-size:15px;color:#555;line-height:1.7;margin-bottom:28px;}
+.hero-btns{display:flex;gap:14px;}
+.btn-blue{background:#1a6cf6;color:#fff;border:none;border-radius:8px;padding:12px 28px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;}
+.btn-blue:hover{background:#1450c4;}
+.btn-border{background:transparent;color:#1a6cf6;border:2px solid #1a6cf6;border-radius:8px;padding:12px 28px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;}
+.btn-border:hover{background:#f0f6ff;}
+.hero-img{flex:1;display:flex;justify-content:flex-end;}
+.hero-img img{width:100%;max-width:420px;height:280px;object-fit:cover;border-radius:16px;border:1px solid #e5e7eb;}
+.hero-stats{display:flex;gap:32px;margin-top:36px;}
+.stat-num{font-size:24px;font-weight:700;color:#1a6cf6;}
+.stat-label{font-size:12px;color:#888;margin-top:2px;}
+
+#offers{padding:60px 6%;}
+.section-head{margin-bottom:28px;}
+.section-head h2{font-size:26px;font-weight:700;margin-bottom:4px;}
+.section-head p{font-size:14px;color:#888;}
+.offers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.offer-card{border-radius:12px;padding:28px;color:#fff;position:relative;overflow:hidden;}
+.offer-card h3{font-size:18px;font-weight:700;margin-bottom:8px;}
+.offer-card p{font-size:13px;opacity:.9;margin-bottom:14px;}
+.offer-badge{display:inline-block;background:rgba(255,255,255,0.25);border-radius:100px;padding:4px 14px;font-size:12px;font-weight:600;}
+.offer-card.blue{background:#1a6cf6;}
+.offer-card.orange{background:#f5a623;}
+.offer-card.green{background:#16a34a;}
+.offer-timer{display:flex;gap:10px;margin-top:14px;}
+.timer-box{background:rgba(255,255,255,0.2);border-radius:6px;padding:6px 10px;text-align:center;min-width:48px;}
+.timer-num{font-size:18px;font-weight:700;display:block;}
+.timer-lbl{font-size:10px;opacity:.8;}
+
+#products{padding:60px 6%;background:#f9fafb;}
+.filter-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;}
+.filter-btn{border:1px solid #d1d5db;background:#fff;border-radius:100px;padding:7px 18px;font-family:'Poppins',sans-serif;font-size:13px;font-weight:500;cursor:pointer;color:#555;}
+.filter-btn:hover,.filter-btn.active{background:#1a6cf6;color:#fff;border-color:#1a6cf6;}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;}
+.product-card{background:#fff;border-radius:12px;border:1px solid #e5e7eb;overflow:hidden;transition:box-shadow .2s;}
+.product-card:hover{box-shadow:0 6px 24px rgba(26,108,246,0.12);}
+.product-img-wrap{height:200px;background:#f3f4f6;position:relative;overflow:hidden;}
+.product-img-wrap img{width:100%;height:100%;object-fit:cover;}
+.prod-badge{position:absolute;top:10px;left:10px;border-radius:6px;padding:3px 10px;font-size:11px;font-weight:700;color:#fff;}
+.prod-badge.sale{background:#ef4444;}
+.prod-badge.new{background:#16a34a;}
+.wish-btn{position:absolute;top:10px;right:10px;background:#fff;border:1px solid #e5e7eb;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;color:#ccc;}
+.wish-btn:hover,.wish-btn.wished{color:#ef4444;}
+.product-body{padding:16px;}
+.product-cat{font-size:11px;font-weight:600;color:#1a6cf6;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;}
+.product-name{font-size:14px;font-weight:600;margin-bottom:6px;line-height:1.3;color:#111;}
+.product-rating{font-size:12px;color:#f5a623;margin-bottom:10px;}
+.product-rating span{color:#888;margin-left:4px;}
+.price-row{display:flex;align-items:center;justify-content:space-between;}
+.price-now{font-size:17px;font-weight:700;color:#111;}
+.price-old{font-size:12px;color:#aaa;text-decoration:line-through;margin-left:6px;}
+.add-btn{background:#1a6cf6;color:#fff;border:none;border-radius:7px;padding:7px 14px;font-family:'Poppins',sans-serif;font-size:12px;font-weight:600;cursor:pointer;}
+.add-btn:hover{background:#1450c4;}
+.add-btn.added{background:#16a34a;}
+
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1998;display:none;}
+.overlay.show{display:block;}
+.cart-sidebar{position:fixed;top:0;right:-420px;width:390px;height:100vh;background:#fff;z-index:1999;border-left:1px solid #e5e7eb;display:flex;flex-direction:column;transition:right .3s;}
+.cart-sidebar.open{right:0;}
+.cart-head{padding:20px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;justify-content:space-between;}
+.cart-head h3{font-size:18px;font-weight:700;}
+.close-cart{background:#f3f4f6;border:none;border-radius:7px;width:32px;height:32px;cursor:pointer;font-size:18px;color:#555;}
+.cart-body{flex:1;overflow-y:auto;padding:16px;}
+.empty-cart{text-align:center;padding:60px 20px;color:#aaa;}
+.empty-cart p{margin-top:12px;font-size:14px;}
+.cart-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #f3f4f6;align-items:flex-start;}
+.cart-item img{width:56px;height:56px;object-fit:cover;border-radius:8px;background:#f3f4f6;}
+.ci-info{flex:1;}
+.ci-name{font-size:13px;font-weight:600;margin-bottom:4px;}
+.ci-price{font-size:13px;color:#1a6cf6;font-weight:700;}
+.ci-qty{display:flex;align-items:center;gap:8px;margin-top:8px;}
+.qty-btn{background:#f3f4f6;border:none;border-radius:5px;width:26px;height:26px;cursor:pointer;font-size:14px;font-weight:700;}
+.qty-val{font-size:13px;font-weight:600;min-width:18px;text-align:center;}
+.remove-item{background:none;border:none;color:#aaa;cursor:pointer;font-size:16px;}
+.cart-foot{padding:16px;border-top:1px solid #e5e7eb;}
+.cart-total-row{display:flex;justify-content:space-between;font-size:13px;color:#555;margin-bottom:8px;}
+.cart-grand{font-size:16px;font-weight:700;color:#111;border-top:1px solid #e5e7eb;padding-top:10px;margin-top:4px;}
+.checkout-btn{width:100%;background:#1a6cf6;color:#fff;border:none;border-radius:8px;padding:14px;font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;cursor:pointer;margin-top:14px;}
+.checkout-btn:hover{background:#1450c4;}
+
+#about{padding:70px 6%;}
+.about-inner{display:flex;gap:60px;align-items:center;max-width:1100px;margin:0 auto;}
+.about-img{flex:1;}
+.about-img img{width:100%;border-radius:12px;object-fit:cover;border:1px solid #e5e7eb;height:340px;}
+.about-text{flex:1;}
+.about-text h2{font-size:28px;font-weight:700;margin-bottom:14px;line-height:1.3;}
+.about-text p{font-size:14px;color:#555;line-height:1.8;margin-bottom:18px;}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px;}
+.feat-item{display:flex;align-items:flex-start;gap:10px;}
+.feat-icon{width:36px;height:36px;background:#e8f0ff;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#1a6cf6;font-size:16px;font-weight:700;}
+.feat-text h4{font-size:13px;font-weight:600;margin-bottom:2px;}
+.feat-text p{font-size:12px;color:#888;margin:0;}
+
+.newsletter{background:#1a6cf6;padding:50px 6%;text-align:center;color:#fff;}
+.newsletter h2{font-size:26px;font-weight:700;margin-bottom:10px;}
+.newsletter p{font-size:14px;opacity:.88;margin-bottom:26px;}
+.news-form{display:flex;gap:12px;max-width:440px;margin:0 auto;}
+.news-input{flex:1;padding:12px 16px;border-radius:8px;border:none;font-family:'Poppins',sans-serif;font-size:14px;outline:none;}
+.news-btn{background:#f5a623;color:#fff;border:none;border-radius:8px;padding:12px 22px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;cursor:pointer;}
+
+footer{background:#0f1221;color:#fff;padding:50px 6% 24px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:36px;}
+.footer-logo{font-size:20px;font-weight:700;color:#1a6cf6;margin-bottom:12px;display:block;}
+.footer-desc{font-size:13px;color:#9ca3af;line-height:1.7;}
+.footer-col h4{font-size:14px;font-weight:600;margin-bottom:16px;}
+.footer-col ul{list-style:none;}
+.footer-col li{margin-bottom:10px;}
+.footer-col a{font-size:13px;color:#9ca3af;text-decoration:none;}
+.footer-col a:hover{color:#1a6cf6;}
+.footer-bottom{border-top:1px solid #1e2a45;padding-top:20px;display:flex;justify-content:space-between;}
+.footer-bottom p{font-size:12px;color:#6b7280;}
+.footer-bottom span{color:#1a6cf6;font-weight:600;}
+
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(60px);background:#0f1221;color:#fff;border-radius:8px;padding:12px 22px;font-size:13px;font-weight:500;z-index:9999;transition:transform .3s;white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+@media(max-width:768px){
+  .hero-inner,.about-inner{flex-direction:column;}
+  .hero-img{display:none;}
+  .offers-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .nav-links{display:none;}
+  .news-form{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#home">VR<span>Store</span></a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#offers">Offers</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <input class="search-input" type="text" placeholder="Search products..." id="searchInput" oninput="filterProducts()"/>
+      <button class="cart-icon-btn" onclick="toggleCart()">
+        &#128722; Cart <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section id="home">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1>Shop <span>Everything</span><br/>You Love</h1>
+        <p>From electronics to fashion, shoes to home essentials — VR Store brings you the best of everything at great prices, delivered fast to your doorstep.</p>
+        <div class="hero-btns">
+          <a href="#products" class="btn-blue">Shop Now</a>
+          <a href="#offers" class="btn-border">View Offers</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><div class="stat-num">2,400+</div><div class="stat-label">Products</div></div>
+          <div class="stat-item"><div class="stat-num">18K+</div><div class="stat-label">Customers</div></div>
+          <div class="stat-item"><div class="stat-num">4.9 / 5</div><div class="stat-label">Rating</div></div>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="images/hero.jpg" alt="VR Store Shopping"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="offers">
+  <div class="section-head">
+    <h2>Hot Offers</h2>
+    <p>Limited time deals — don't miss out</p>
+  </div>
+  <div class="offers-grid">
+    <div class="offer-card blue">
+      <h3>Electronics Flash Sale</h3>
+      <p>Up to 60% off on headphones, laptops, phones and more</p>
+      <div class="offer-timer">
+        <div class="timer-box"><span class="timer-num" id="th">08</span><span class="timer-lbl">HRS</span></div>
+        <div class="timer-box"><span class="timer-num" id="tm">45</span><span class="timer-lbl">MIN</span></div>
+        <div class="timer-box"><span class="timer-num" id="ts">30</span><span class="timer-lbl">SEC</span></div>
+      </div>
+      <div class="offer-badge" style="margin-top:14px;">Save up to Rs.8,000</div>
+    </div>
+    <div class="offer-card orange">
+      <h3>Fashion Week Sale</h3>
+      <p>40% off on all clothing and accessories</p>
+      <div class="offer-badge">Use Code: FASHION40</div>
+    </div>
+    <div class="offer-card green">
+      <h3>Free Delivery</h3>
+      <p>On all orders above Rs.499. No minimum on first order.</p>
+      <div class="offer-badge">Auto Applied</div>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="section-head">
+    <h2>Our Products</h2>
+    <p>Everything you need, all in one place</p>
+  </div>
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+    <button class="filter-btn" onclick="setFilter('electronics',this)">Electronics</button>
+    <button class="filter-btn" onclick="setFilter('fashion',this)">Fashion</button>
+    <button class="filter-btn" onclick="setFilter('shoes',this)">Shoes</button>
+    <button class="filter-btn" onclick="setFilter('home',this)">Home</button>
+    <button class="filter-btn" onclick="setFilter('gaming',this)">Gaming</button>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<section id="about">
+  <div class="about-inner">
+    <div class="about-img">
+      <img src="images/about.jpg" alt="About VR Store"/>
+    </div>
+    <div class="about-text">
+      <h2>Built with care,<br/>made for everyone</h2>
+      <p>VR Store is a fully responsive e-commerce website developed as a frontend internship project using HTML, CSS, and JavaScript — no frameworks used.</p>
+      <p>Developed by <strong>Sure Govardhan Kumar</strong> during internship at Wish 2 Skill LLP (Jan–Apr 2026). Features include live cart, product filtering, search, countdown timer, and wishlist — all built from scratch.</p>
+      <div class="about-features">
+        <div class="feat-item">
+          <div class="feat-icon">&#128666;</div>
+          <div class="feat-text"><h4>Fast Delivery</h4><p>Same day dispatch available</p></div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">&#128274;</div>
+          <div class="feat-text"><h4>Secure Checkout</h4><p>Safe and encrypted payments</p></div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">&#8617;</div>
+          <div class="feat-text"><h4>Easy Returns</h4><p>30-day hassle-free returns</p></div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">&#128172;</div>
+          <div class="feat-text"><h4>24/7 Support</h4><p>Always here to help you</p></div>
+        </div>
+      </div>
+      <a href="#products" class="btn-blue">Start Shopping</a>
+    </div>
+  </div>
+</section>
+
+<div class="newsletter">
+  <h2>Get Exclusive Deals</h2>
+  <p>Subscribe and be the first to know about flash sales and new arrivals</p>
+  <div class="news-form">
+    <input class="news-input" type="email" placeholder="Enter your email address"/>
+    <button class="news-btn" onclick="subscribe()">Subscribe</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <span class="footer-logo">VRStore</span>
+      <p class="footer-desc">Your one-stop destination for everything you love. Quality products, great prices, fast delivery.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">Electronics</a></li>
+        <li><a href="#">Fashion</a></li>
+        <li><a href="#">Shoes</a></li>
+        <li><a href="#">Home & Living</a></li>
+        <li><a href="#">Gaming</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 VRStore. All rights reserved.</p>
+    <p>Developed by <span>Sure Govardhan Kumar</span> &mdash; HTML, CSS &amp; JavaScript</p>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-head">
+    <h3>Your Cart &#128722;</h3>
+    <button class="close-cart" onclick="toggleCart()">&#10005;</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="empty-cart">
+      <p style="font-size:40px;">&#128722;</p>
+      <p style="font-weight:600;color:#555;margin-top:12px;">Your cart is empty</p>
+      <p>Add products to get started</p>
+    </div>
+  </div>
+  <div class="cart-foot" id="cartFoot" style="display:none;">
+    <div class="cart-total-row"><span>Subtotal</span><span id="cartSub">Rs.0</span></div>
+    <div class="cart-total-row"><span>Delivery</span><span style="color:#16a34a;">Free</span></div>
+    <div class="cart-total-row cart-grand"><span>Total</span><span id="cartTotal">Rs.0</span></div>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const products = [
+  {id:1,name:"Pro Wireless Headphones",cat:"electronics",price:2499,old:4999,img:"images/headphones.jpg",badge:"Sale",stars:4.8,reviews:1240},
+  {id:2,name:"Slim Laptop 15 inch",cat:"electronics",price:42999,old:54999,img:"images/laptop.jpg",badge:"Hot",stars:4.7,reviews:856},
+  {id:3,name:"Smartphone X12 Pro",cat:"electronics",price:18999,old:24999,img:"images/smartphone.jpg",badge:"Sale",stars:4.9,reviews:2341},
+  {id:4,name:"Smart Watch Ultra",cat:"electronics",price:5999,old:8999,img:"images/smartwatch.jpg",badge:"New",stars:4.6,reviews:432},
+  {id:5,name:"Men Casual Jacket",cat:"fashion",price:1299,old:2499,img:"images/jacket.jpg",badge:"Sale",stars:4.5,reviews:678},
+  {id:6,name:"Women Floral Dress",cat:"fashion",price:999,old:1799,img:"images/dress.jpg",badge:"New",stars:4.7,reviews:543},
+  {id:7,name:"Classic Denim Jeans",cat:"fashion",price:1499,old:2199,img:"images/jeans.jpg",badge:"",stars:4.4,reviews:891},
+  {id:8,name:"Running Sneakers",cat:"shoes",price:2199,old:3499,img:"images/sneakers.jpg",badge:"Sale",stars:4.8,reviews:1102},
+  {id:9,name:"Leather Formal Shoes",cat:"shoes",price:2999,old:4999,img:"images/formalshoes.jpg",badge:"",stars:4.6,reviews:287},
+  {id:10,name:"Casual Sandals",cat:"shoes",price:799,old:1299,img:"images/sandals.jpg",badge:"New",stars:4.3,reviews:412},
+  {id:11,name:"Ceramic Coffee Mug Set",cat:"home",price:1199,old:1799,img:"images/coffeemug.jpg",badge:"",stars:4.7,reviews:334},
+  {id:12,name:"LED Desk Lamp",cat:"home",price:899,old:1499,img:"images/desklamp.jpg",badge:"Sale",stars:4.5,reviews:567},
+  {id:13,name:"Gaming Controller",cat:"gaming",price:3499,old:4999,img:"images/controller.jpg",badge:"New",stars:4.9,reviews:1876},
+  {id:14,name:"Mechanical Keyboard",cat:"gaming",price:4999,old:6999,img:"images/keyboard.jpg",badge:"Hot",stars:4.8,reviews:932},
+  {id:15,name:"Bluetooth Speaker",cat:"electronics",price:1799,old:2999,img:"images/speaker.jpg",badge:"Sale",stars:4.6,reviews:745},
+  {id:16,name:"Yoga Mat Premium",cat:"home",price:699,old:1199,img:"images/yogamat.jpg",badge:"",stars:4.4,reviews:289},
+];
+
+let cart=[], activeFilter='all', searchQuery='';
+
+function stars(r){
+  let s='';
+  for(let i=0;i<5;i++) s+=i<Math.floor(r)?'&#9733;':'&#9734;';
+  return s;
+}
+
+function renderProducts(){
+  const grid=document.getElementById('productsGrid');
+  const list=products.filter(p=>(activeFilter==='all'||p.cat===activeFilter)&&p.name.toLowerCase().includes(searchQuery.toLowerCase()));
+  if(!list.length){grid.innerHTML='<p style="color:#aaa;grid-column:1/-1;text-align:center;padding:40px;">No products found.</p>';return;}
+  const disc=p=>Math.round((1-p.price/p.old)*100);
+  grid.innerHTML=list.map(p=>{
+    const inc=cart.find(c=>c.id===p.id);
+    return `<div class="product-card">
+      <div class="product-img-wrap">
+        <img src="${p.img}" alt="${p.name}"/>
+        ${p.badge?`<span class="prod-badge ${p.badge==='Sale'?'sale':'new'}">${p.badge} ${p.badge==='Sale'?'-'+disc(p)+'%':''}</span>`:''}
+        <button class="wish-btn ${p.wished?'wished':''}" onclick="toggleWish(${p.id},this)">&#9829;</button>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">${p.cat}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-rating">${stars(p.stars)} <span>(${p.reviews.toLocaleString()})</span></div>
+        <div class="price-row">
+          <div><span class="price-now">Rs.${p.price.toLocaleString()}</span><span class="price-old">Rs.${p.old.toLocaleString()}</span></div>
+          <button class="add-btn ${inc?'added':''}" onclick="addToCart(${p.id},this)">${inc?'Added':'Add'}</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function setFilter(cat,btn){
+  activeFilter=cat;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts();
+}
+
+function filterProducts(){
+  searchQuery=document.getElementById('searchInput').value;
+  renderProducts();
+}
+
+function addToCart(id,btn){
+  const p=products.find(x=>x.id===id);
+  const ex=cart.find(c=>c.id===id);
+  if(ex) ex.qty++; else cart.push({...p,qty:1});
+  btn.textContent='Added'; btn.classList.add('added');
+  updateCart();
+  showToast(p.name+' added to cart');
+}
+
+function toggleWish(id,btn){
+  const p=products.find(x=>x.id===id);
+  p.wished=!p.wished;
+  btn.classList.toggle('wished');
+  showToast(p.wished?p.name+' added to wishlist':p.name+' removed from wishlist');
+}
+
+function updateCart(){
+  const total=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const count=cart.reduce((s,c)=>s+c.qty,0);
+  document.getElementById('cartCount').textContent=count;
+  document.getElementById('cartSub').textContent='Rs.'+total.toLocaleString();
+  document.getElementById('cartTotal').textContent='Rs.'+total.toLocaleString();
+  const body=document.getElementById('cartBody');
+  const foot=document.getElementById('cartFoot');
+  if(!cart.length){
+    foot.style.display='none';
+    body.innerHTML='<div class="empty-cart"><p style="font-size:40px;">&#128722;</p><p style="font-weight:600;color:#555;margin-top:12px;">Your cart is empty</p><p>Add products to get started</p></div>';
+  } else {
+    foot.style.display='block';
+    body.innerHTML=cart.map(c=>`
+      <div class="cart-item">
+        <img src="${c.img}" alt="${c.name}"/>
+        <div class="ci-info">
+          <div class="ci-name">${c.name}</div>
+          <div class="ci-price">Rs.${(c.price*c.qty).toLocaleString()}</div>
+          <div class="ci-qty">
+            <button class="qty-btn" onclick="changeQty(${c.id},-1)">-</button>
+            <span class="qty-val">${c.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${c.id},1)">+</button>
+          </div>
+        </div>
+        <button class="remove-item" onclick="removeItem(${c.id})">&#10005;</button>
+      </div>`).join('');
+  }
+}
+
+function changeQty(id,d){
+  const item=cart.find(c=>c.id===id);
+  if(!item) return;
+  item.qty+=d;
+  if(item.qty<=0) cart=cart.filter(c=>c.id!==id);
+  updateCart(); renderProducts();
+}
+
+function removeItem(id){cart=cart.filter(c=>c.id!==id);updateCart();renderProducts();}
+function toggleCart(){document.getElementById('cartSidebar').classList.toggle('open');document.getElementById('overlay').classList.toggle('show');}
+function checkout(){if(!cart.length)return;cart=[];updateCart();toggleCart();showToast('Order placed! Thank you for shopping at VR Store.');}
+function subscribe(){showToast('Subscribed! Check your inbox for exclusive deals.');}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
+
+// Countdown timer - counts down from set time every second
+let secs = 8*3600 + 45*60 + 30;
+setInterval(function(){
+  if(secs <= 0) secs = 24*3600;
+  secs--;
+  document.getElementById('th').textContent = String(Math.floor(secs/3600)).padStart(2,'0');
+  document.getElementById('tm').textContent = String(Math.floor((secs%3600)/60)).padStart(2,'0');
+  document.getElementById('ts').textContent = String(secs%60).padStart(2,'0');
+}, 1000);
+
+renderProducts();
+</script>
+</body>
+</html>
